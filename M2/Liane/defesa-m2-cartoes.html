@@ -1,0 +1,183 @@
+<title>Treino da defesa M2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<style>
+/* Layout: uma coluna estreita; barra de filtros + um cartão de cada vez, estilo terminal de laboratório */
+:root{
+  --bg:#f3f5f4; --surface:#ffffff; --fg:#1b2420; --muted:#5d6b65; --line:#d5ddd9;
+  --accent:#0f7a5c; --accent-soft:#dcefe7; --ok:#1d7a3a; --bad:#b4372a; --warn:#9a6a00;
+  --display:"Fraunces",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#101614; --surface:#18201d; --fg:#e3ebe7; --muted:#97a59f; --line:#2c3833;
+  --accent:#4cc79d; --accent-soft:#17352b; --ok:#5fcf7d; --bad:#ef7b6c; --warn:#e0b24a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101614; --surface:#18201d; --fg:#e3ebe7; --muted:#97a59f; --line:#2c3833;
+  --accent:#4cc79d; --accent-soft:#17352b; --ok:#5fcf7d; --bad:#ef7b6c; --warn:#e0b24a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header h1{font-family:var(--display);font-size:clamp(1.6rem,4vw,2.1rem);margin:0;text-wrap:balance;letter-spacing:-.01em}
+header p{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 .85rem var(--body);border:1px solid var(--line);background:var(--surface);color:var(--fg);
+  padding:6px 12px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stats{display:flex;flex-wrap:wrap;gap:16px;font:400 .85rem var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.stats b{color:var(--fg);font-weight:500}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 .75rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.meta .ref{color:var(--accent)}
+.q{font-size:1.2rem;font-weight:600;margin:0;text-wrap:balance}
+.a{border-top:1px dashed var(--line);padding-top:16px;min-width:0}
+.a p{margin:0 0 .6em}
+.a ul{margin:0 0 .6em;padding-left:1.2em}
+.a code,.q code{font-family:var(--mono);font-size:.88em;background:var(--accent-soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.tip{font-size:.9rem;color:var(--warn);margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:600 .95rem var(--body);padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;flex:1 1 140px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn.ok{border-color:var(--ok);color:var(--ok)}
+.btn.bad{border-color:var(--bad);color:var(--bad)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.85rem;color:var(--muted)}
+.link{background:none;border:0;color:var(--accent);font:inherit;cursor:pointer;padding:0;text-decoration:underline}
+.done{text-align:center;padding:32px 16px}
+.done h2{font-family:var(--display);margin:0 0 8px}
+kbd{font-family:var(--mono);font-size:.8em;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px}
+@media (prefers-reduced-motion: no-preference){.a{animation:in .18s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Treino da defesa M2</h1>
+    <p>Opção 1 FreeRADIUS + Anexo C LUKS. Responde em voz alta, depois vê a resposta e marca se sabias.</p>
+  </header>
+
+  <div class="filters" id="filters" role="group" aria-label="Filtrar por tema"></div>
+
+  <div>
+    <div class="stats" id="stats"></div>
+    <div class="bar" id="bar" aria-hidden="true" style="margin-top:8px"></div>
+  </div>
+
+  <article class="card" id="card" aria-live="polite"></article>
+
+  <div class="foot">
+    <span><kbd>Espaço</kbd> mostrar · <kbd>S</kbd> sabia · <kbd>N</kbd> não sabia</span>
+    <span><button class="link" id="onlyMissed">Só as que falhei</button> · <button class="link" id="reset">Recomeçar</button></span>
+  </div>
+</div>
+
+<script>
+const C = [
+// ---------- Conceitos
+{t:"Conceitos",r:"Sec. 1",q:"O que é AAA e onde aparece cada parte no teu trabalho?",a:`<ul><li><b>Autenticação</b> (quem és): password comparada com o hash do <code>/etc/shadow</code>.</li><li><b>Autorização</b> (o que podes fazer): regras <code>Unix-Group</code> → <code>Service-Type</code> no users file.</li><li><b>Accounting</b> (o que fizeste): <code>radius.log</code> + ficheiro <code>detail</code> com Start/Stop.</li></ul>`},
+{t:"Conceitos",r:"Tabela 3, Fig. 3",q:"Que portas usa o FreeRADIUS e para quê?",a:`<ul><li><b>1812/UDP</b> autenticação + autorização</li><li><b>1813/UDP</b> accounting</li><li><b>18120/UDP</b> só 127.0.0.1, servidor interno inner-tunnel (EAP)</li></ul>`},
+{t:"Conceitos",r:"Sec. 2.2",q:"Porque é que a autorização não tem porta própria no RADIUS?",a:`<p>Porque vai na <b>mesma resposta</b> da autenticação: atributos dentro do Access-Accept (ex. <code>Service-Type</code>).</p>`},
+{t:"Conceitos",r:"Sec. 2.2",q:"Diferença entre RADIUS e TACACS+?",a:`<ul><li>RADIUS: UDP, junta autenticação+autorização, só oculta a password.</li><li>TACACS+: TCP 49, separa as três funções em trocas distintas, cifra o corpo todo.</li></ul>`},
+{t:"Conceitos",r:"Sec. 2.5.2",q:"Para que serve o secret partilhado?",a:`<ul><li>Ocultar a password no <code>User-Password</code>: MD5(secret + Request Authenticator) XOR password.</li><li>Assinar a resposta: <b>Response Authenticator</b> (MD5 do pacote + secret).</li><li><b>Message-Authenticator</b>: HMAC-MD5 do pacote com o secret.</li></ul>`},
+{t:"Conceitos",r:"Tabela 5",q:"O que é o Service-Type e que valores devolves?",a:`<p>Atributo de autorização que diz ao cliente (NAS) que nível de acesso dar. <code>Administrative-User</code> para jake e PU; <code>Login-User</code> para standard e NPU.</p>`},
+{t:"Conceitos",r:"Sec. 2.6",q:"O que é o NAS no teu laboratório?",a:`<p>O cliente RADIUS. Aqui é o próprio <code>radtest</code>/<code>radclient</code> na mesma VM, a falar com 127.0.0.1.</p>`},
+// ---------- Configuração
+{t:"Configuração",r:"Fig. 19",q:"A Madeleine tem a password certa. Porque é rejeitada?",a:`<p>A decisão é tomada na fase <b>authorize</b>, antes de a password ser verificada. Ela não está em nenhum grupo autorizado, calha em <code>DEFAULT Auth-Type := Reject</code>. É falha de <b>autorização</b>, não de autenticação.</p>`},
+{t:"Configuração",r:"Sec. 2.5.1",q:"Porque interpretaste “Users and the Administrator” dessa forma?",a:`<p>Com maiúscula no enunciado = nomes de papéis. Users = standard + NPU; Administrator = itadmin + PU. Contabilista é outro papel; o John não tem papel. Permite mostrar autenticação ≠ autorização.</p>`,tip:"Se ele insistir: é uma leitura possível; bastava uma linha DEFAULT Unix-Group == \"accountants\" antes do default deny."},
+{t:"Configuração",r:"Fig. 16",q:"Como é lido o users file?",a:`<p>De cima para baixo; aplica a <b>primeira</b> entrada que corresponde. <code>==</code> compara (grupo Linux), <code>:=</code> define atributos de resposta. A última linha é o <b>default deny</b>.</p>`},
+{t:"Configuração",r:"Fig. 15, Fig. 23",q:"O que faz o módulo unix e de onde vem “Crypt digest does not match”?",a:`<p>No authorize vai buscar o hash da password ao sistema e disponibiliza o <code>Unix-Group</code>. No authenticate o PAP compara a password recebida com esse hash; se não bate, dá esse erro no log.</p>`},
+{t:"Configuração",r:"Fig. 14",q:"Como lê o FreeRADIUS o /etc/shadow sem ser root?",a:`<p>O utilizador <code>freerad</code> está no grupo <code>shadow</code>, que só tem <b>leitura</b>. Privilégio mínimo; o pacote do Ubuntu já vem assim.</p>`},
+{t:"Configuração",r:"Fig. 13",q:"Como geraste o secret novo e quão forte é?",a:`<p><code>openssl rand -hex 16</code> → 16 bytes aleatórios = <b>128 bits</b>. Substituído nos clientes localhost e localhost_ipv6; original guardado em <code>clients.conf.orig</code>.</p>`},
+{t:"Configuração",r:"Sec. 2.5.5, Fig. 17",q:"Que problema encontraste na mensagem de rejeição e como corrigiste?",a:`<p>Um utilizador autorizado com password errada recebia Access-Reject com “Bem-vindo…”, porque o Reply-Message é definido no authorize (corre antes do authenticate) e o <code>attr_filter.access_reject</code> só tira o Service-Type. Em <code>Post-Auth-Type REJECT</code> troquei-a por “Acesso negado: credenciais invalidas”.</p>`},
+{t:"Configuração",r:"Sec. 2.5.6",q:"Como validaste a configuração antes de reiniciar?",a:`<p><code>freeradius -CX</code> → “Configuration appears to be OK”, depois <code>systemctl restart freeradius</code>. Para depurar ao vivo: <code>freeradius -X</code>.</p>`},
+// ---------- Testes
+{t:"Testes",r:"Fig. 21",q:"Porque é que um pedido com o secret errado não tem resposta nenhuma?",a:`<p>O Message-Authenticator foi calculado com outro secret; a verificação falha e o servidor <b>descarta em silêncio</b>, sem dar informação a um atacante.</p>`},
+{t:"Testes",r:"Fig. 18",q:"No radtest o Message-Authenticator aparece 0x00. Está mal?",a:`<p>Não. O radtest mostra o pacote antes de calcular a assinatura; é preenchida no envio.</p>`},
+{t:"Testes",r:"Fig. 20",q:"Resultado dos 9 utilizadores com a password certa?",a:`<p><b>7 aceites</b> (jake, isaac, moses: Administrative-User; bob, alice, sara, abraham: Login-User). <b>2 rejeitados</b>: John e Madeleine.</p>`},
+{t:"Testes",r:"Fig. 22–23",q:"Como ficam registadas as autenticações?",a:`<p>Ativei <code>auth = yes</code> no <code>radiusd.conf</code>. Cada tentativa vai para <code>/var/log/freeradius/radius.log</code> com data, utilizador, cliente e resultado.</p>`},
+{t:"Testes",r:"Sec. 2.6.2, Fig. 24",q:"Como testaste o accounting?",a:`<p>Com <code>radclient</code> para a porta 1813: Accounting-Request <b>Start</b> e <b>Stop</b> (Stop com 120 s, octetos e causa User-Request). Resposta Accounting-Response; guardado em <code>radacct/127.0.0.1/detail-20261120</code>. O <code>Acct-Unique-Session-Id</code> igual liga início e fim.</p>`},
+{t:"Testes",r:"Fig. 19",q:"“Expected Access-Accept got Access-Reject” é um erro?",a:`<p>Não, é só o radtest a dizer o que esperava. O resultado é o pretendido.</p>`},
+// ---------- Papéis
+{t:"Papéis",r:"Tabela 4, Fig. 4",q:"Que grupos criaste no ponto 2 e quem está em cada?",a:`<p><code>standard</code> (bob, alice), <code>accountants</code> (madeleine), <code>itadmin</code> (jake). John, Isaac, Moses, Sara e Abraham ficaram sem grupo extra nesse ponto.</p>`},
+{t:"Papéis",r:"Fig. 9",q:"Quem foi para PU e NPU e com que comando?",a:`<p>Isaac e Moses → PU; Sara e Abraham → NPU. <code>usermod -aG</code>: o <code>-a</code> acrescenta sem apagar os grupos que já tinham.</p>`},
+{t:"Papéis",r:"Fig. 7, Fig. 10",q:"Como deste privilégios de administrador?",a:`<p>Ficheiro <code>/etc/sudoers.d/segsi-papeis</code>, permissões 440, validado com <code>visudo -c</code>: <code>%itadmin ALL=(ALL:ALL) ALL</code> e o mesmo para <code>%PU</code> (com <code>tee -a</code>). Verificado com <code>sudo -l -U</code>. NPU sem sudo.</p>`},
+{t:"Papéis",r:"Fig. 8",q:"O que significa 2770 na pasta da contabilidade?",a:`<p><b>2</b> = setgid (ficheiros novos herdam o grupo accountants); <b>7</b> dono rwx; <b>7</b> grupo rwx; <b>0</b> outros nada. Madeleine cria ficheiros, Bob recebe Permission denied.</p>`},
+{t:"Papéis",r:"Fig. 5–6",q:"O que aconteceu com as primeiras passwords?",a:`<p>Eram fracas (ex. <code>bobm2</code>); o <code>pam_pwquality</code> avisou mas <b>não bloqueou</b> porque o root usou <code>chpasswd</code>. Troquei por 10 caracteres com maiúsc./minúsc./número/símbolo. Hash <b>yescrypt</b> (<code>$y$</code>) com salt; salt e hash mudaram.</p>`},
+// ---------- Riscos
+{t:"Riscos",r:"Sec. 2.8",q:"Qual é o maior risco do PAP e como se mitiga?",a:`<p>A password só é ocultada com MD5 e o secret. Quem captura o tráfego e descobre o secret (força bruta, se fraco) recupera passwords. Mitigação: <b>EAP-TTLS / PEAP</b> (túnel TLS) ou <b>RadSec</b> (RFC 6614).</p>`},
+{t:"Riscos",r:"Sec. 2.8",q:"O que é o BlastRADIUS?",a:`<p><b>CVE-2024-3596</b>: com uma colisão MD5, um atacante no meio transforma um Access-Reject num Access-Accept falso, se o Message-Authenticator não for obrigatório. Mitigação: <code>require_message_authenticator = yes</code> (a 3.2.5 já traz a correção).</p>`},
+{t:"Riscos",r:"Sec. 2.8",q:"O FreeRADIUS protege contra força bruta?",a:`<p>Não bloqueia contas. Mitigação: <b>fail2ban</b> a ler o <code>radius.log</code> ou <b>pam_faillock</b>.</p>`},
+{t:"Riscos",r:"Sec. 2.8, Fig. 23",q:"Que problema tem o registo das rejeições?",a:`<p>John e Madeleine aparecem como “Login incorrect”, igual a uma password errada: não se distingue um ataque de um utilizador sem permissão. Mitigação: <b>linelog</b> em <code>Post-Auth-Type REJECT</code> com o motivo.</p>`},
+{t:"Riscos",r:"Sec. 2.8",q:"Que mitigações aplicaste mesmo (não só recomendaste)?",a:`<ul><li>Secret forte de 128 bits</li><li>Default deny</li><li>Privilégio mínimo (freerad só lê o shadow; sudo só itadmin e PU)</li><li>Hashes yescrypt + política pwquality</li><li>Registo de autenticações e sessões</li></ul>`},
+{t:"Riscos",r:"Sec. 2.8",q:"Porque usaste PAP se é inseguro?",a:`<p>É o que o radtest usa por omissão e o mais simples para demonstrar AAA num laboratório isolado (NAT). No relatório está que em produção seria EAP-TTLS/PEAP ou RadSec.</p>`},
+// ---------- LUKS
+{t:"LUKS",r:"Fig. C.1–C.2",q:"O que conseguiste fazer com o Live ISO no disco sem cifra?",a:`<p><code>lsblk -f</code> vê sda2 ext4 → <code>mount /dev/sda2 /mnt</code> sem password → li o hash do Jake no <code>/etc/shadow</code> e o secret em <code>clients.conf</code>.</p>`},
+{t:"LUKS",r:"Sec. C.2",q:"Porque é que as permissões do Linux não te impediram?",a:`<p>Só são aplicadas pelo sistema instalado enquanto está a correr. No Live ISO és root. Podia também alterar (mudar a password do root, plantar ficheiros), crackar o hash offline e usar o secret para fingir ser cliente RADIUS.</p>`},
+{t:"LUKS",r:"Sec. C.1",q:"Chave mestra, keyslots e cabeçalho: o que são?",a:`<ul><li><b>Chave mestra</b>: aleatória, cifra os dados, nunca em claro.</li><li><b>Keyslots</b> (até 32 no LUKS2): cópias da chave mestra cifradas por credenciais diferentes → mudar passphrase não recifra o disco.</li><li><b>Cabeçalho</b>: keyslots + algoritmo + parâmetros de derivação.</li></ul>`},
+{t:"LUKS",r:"Fig. C.8",q:"Porque é que a chave é de 512 bits se é AES-256?",a:`<p>O modo <b>XTS</b> usa <b>duas</b> chaves AES-256: uma cifra os dados, a outra cifra o “tweak” (que depende do setor), para o mesmo conteúdo em setores diferentes dar resultados diferentes.</p>`},
+{t:"LUKS",r:"Fig. C.8, C.10",q:"O que é o Argon2id e porque importa?",a:`<p>Função de derivação de chave <b>memory-hard</b>: cada tentativa usa ~400 MB (405225 KB) e 4 iterações. Torna a força bruta lenta e cara; até deu aviso de memória no Live ISO.</p>`},
+{t:"LUKS",r:"Sec. C.3",q:"Porque criaste uma VM nova em vez de cifrar a SEGSI-M2?",a:`<p>Cifrar um disco instalado obriga a reorganizar partições e arranque, com risco de perder dados; a VM da Opção 1 ficou intacta; permite comparar lado a lado; e é a prática recomendada (cifrar na instalação).</p>`},
+{t:"LUKS",r:"Fig. C.5, Sec. C.3",q:"Porque é que o /boot não é cifrado e que risco cria?",a:`<p>Tem o kernel e o programa que pede a passphrase; tem de ser lido antes de desbloquear. Risco: <b>evil maid</b> (alterar o /boot para capturar a passphrase). Mitigação: Secure Boot + TPM.</p>`},
+{t:"LUKS",r:"Fig. C.8",q:"O cabeçalho LUKS é legível sem passphrase. Isso é um problema?",a:`<p>Não. O atacante sabe <i>que</i> está cifrado e <i>como</i>, mas não a chave. A segurança depende só do segredo da chave: <b>princípio de Kerckhoffs</b>.</p>`},
+{t:"LUKS",r:"Fig. C.9–C.10",q:"O que aconteceu no Live ISO com o disco cifrado?",a:`<p><code>lsblk</code> só vê <code>crypto_LUKS 2</code>; <code>mount</code> falha (unknown filesystem type 'crypto_LUKS'); <code>cryptsetup open</code> com 3 passphrases erradas → “No key available with this passphrase”.</p>`},
+{t:"LUKS",r:"Sec. C.5",q:"Que outros métodos de desbloqueio existem?",a:`<ul><li><b>TPM 2.0</b>: chave selada, só libertada se os PCR (medição do arranque) baterem certo → mitiga evil maid; melhor com PIN.</li><li><b>YubiKey</b>: FIDO2 ou PKCS#11 → 2 fatores.</li><li><b>Ficheiro-chave</b> numa pen.</li><li><b>Impressão digital</b>: não diretamente; só via chave FIDO2 com sensor (YubiKey Bio).</li></ul><p>Ferramenta: <code>systemd-cryptenroll</code>. Manter sempre um keyslot de recuperação.</p>`},
+{t:"LUKS",r:"Sec. C.1",q:"Contra o que é que o LUKS NÃO protege?",a:`<ul><li>Máquina ligada e desbloqueada (chave em memória; também cold boot attack).</li><li>Malware no sistema a correr.</li><li>Perda da passphrase = dados perdidos (fazer backup do cabeçalho com <code>luksHeaderBackup</code>).</li></ul>`},
+{t:"LUKS",r:"Fig. C.3",q:"Porque estava desativada a opção com suporte de hardware?",a:`<p>Usa o TPM e a VM não tem TPM.</p>`},
+];
+
+const TOPICS = ["Todos",...new Set(C.map(c=>c.t))];
+const KEY="segsi-m2-cartoes-v1";
+let marks={}; try{marks=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(marks))}catch(e){}};
+let topic="Todos", onlyMissed=false, deck=[], i=0, shown=false;
+
+function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function build(){
+  deck=shuffle(C.map((c,idx)=>idx).filter(idx=>(topic==="Todos"||C[idx].t===topic)&&(!onlyMissed||marks[idx]==="n")));
+  i=0; shown=false; render();
+}
+function renderFilters(){
+  const f=document.getElementById("filters"); f.innerHTML="";
+  TOPICS.forEach(t=>{const b=document.createElement("button");b.className="chip";b.id="f-"+t;b.textContent=t;
+    b.setAttribute("aria-pressed",t===topic);b.onclick=()=>{topic=t;renderFilters();build()};f.appendChild(b)});
+}
+function renderStats(){
+  const pool=C.map((c,idx)=>idx).filter(idx=>topic==="Todos"||C[idx].t===topic);
+  const s=pool.filter(x=>marks[x]==="s").length, n=pool.filter(x=>marks[x]==="n").length, t=pool.length;
+  document.getElementById("stats").innerHTML=`<span>Sabia <b>${s}</b></span><span>Não sabia <b>${n}</b></span><span>Por ver <b>${t-s-n}</b></span><span>Cartão <b>${Math.min(i+1,deck.length)}/${deck.length}</b></span>`;
+  document.getElementById("bar").innerHTML=`<i style="width:${s/t*100}%;background:var(--ok)"></i><i style="width:${n/t*100}%;background:var(--bad)"></i>`;
+}
+function render(){
+  renderStats();
+  const el=document.getElementById("card");
+  if(!deck.length){el.innerHTML=`<div class="done"><h2>Nada para mostrar</h2><p>${onlyMissed?"Não falhaste nenhuma neste tema. Muito bem!":"Escolhe outro tema."}</p></div>`;return}
+  if(i>=deck.length){
+    el.innerHTML=`<div class="done"><h2>Fim do baralho</h2><p>Vê os números acima. Repete só as que falhaste até ficarem verdes.</p><div class="actions"><button class="btn primary" id="again">Baralhar de novo</button><button class="btn bad" id="missed2">Só as que falhei</button></div></div>`;
+    document.getElementById("again").onclick=()=>{onlyMissed=false;build()};
+    document.getElementById("missed2").onclick=()=>{onlyMissed=true;build()};
+    return;
+  }
+  const idx=deck[i], c=C[idx];
+  el.innerHTML=`<div class="meta"><span>${c.t}${marks[idx]?(marks[idx]==="s"?" · sabia":" · falhei"):""}</span><span class="ref">${c.r}</span></div>
+  <h2 class="q">${c.q}</h2>
+  ${shown?`<div class="a">${c.a}${c.tip?`<p class="tip">${c.tip}</p>`:""}</div>
+  <div class="actions"><button class="btn ok" id="yes">Sabia (S)</button><button class="btn bad" id="no">Não sabia (N)</button></div>`
+  :`<div class="actions"><button class="btn primary" id="show">Mostrar resposta (Espaço)</button><button class="btn" id="skip">Saltar</button></div>`}`;
+  if(shown){document.getElementById("yes").onclick=()=>mark("s");document.getElementById("no").onclick=()=>mark("n")}
+  else{document.getElementById("show").onclick=reveal;document.getElementById("skip").onclick=next}
+}
+function reveal(){shown=true;render()}
+function next(){i++;shown=false;render()}
+function mark(v){marks[deck[i]]=v;save();next()}
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="BUTTON"&&e.key===" ")return;
+  if(e.key===" "&&!shown&&i<deck.length){e.preventDefault();reveal()}
+  else if(shown&&(e.key==="s"||e.key==="S"))mark("s");
+  else if(shown&&(e.key==="n"||e.key==="N"))mark("n");
+});
+document.getElementById("onlyMissed").onclick=()=>{onlyMissed=true;build()};
+document.getElementById("reset").onclick=()=>{marks={};save();onlyMissed=false;build()};
+renderFilters(); build();
+</script>
