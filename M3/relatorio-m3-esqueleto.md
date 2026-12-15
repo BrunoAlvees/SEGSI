@@ -8,13 +8,13 @@
 
 | Secção | Responsável | Orçamento de páginas | Estado |
 |---|---|---|---|
-| 1. Introdução e enquadramento | > TODO | 3 | por fazer |
-| 2. Política Geral de Segurança | > TODO | 8 | por fazer |
-| 3. Inventário de ativos | > TODO | 7 | por fazer |
-| 4. Gestão de risco | > TODO | 14 | por fazer |
-| 5. Gestão de incidentes | > TODO | 12 | por fazer |
-| 6. Controlos técnicos e físicos | > TODO | 12 | por fazer |
-| 7. Conclusão | > TODO | 2 | por fazer |
+| 1. Introdução e enquadramento | Leonor | 3 | por fazer |
+| 2. Política Geral de Segurança | Liane | 8 | por fazer |
+| 3. Inventário de ativos | Bruno | 7 | **rascunho feito** (4 pág.) |
+| 4. Gestão de risco | Bruno | 14 | em curso |
+| 5. Gestão de incidentes | Leonor | 12 | por fazer |
+| 6. Controlos técnicos e físicos | Liane | 12 | por fazer |
+| 7. Conclusão | Leonor | 2 | por fazer |
 | Anexos A–C (exercícios PL individuais) | cada aluno | fora do limite | por fazer |
 
 ---
@@ -83,35 +83,66 @@ O enunciado avalia a **coerência entre partes**. Cada risco tem de ter pelo men
 
 ## 3. Inventário de ativos
 
-### 3.1 Metodologia
-> TODO: critérios de classificação (ex.: valor C/I/D de 1 a 5, dono do ativo, localização).
+> **Rascunho feito (Bruno).** Versão Word: [`Bruno/seccao3-inventario-ativos.docx`](Bruno/seccao3-inventario-ativos.docx). Abaixo, o resumo para todos usarem os mesmos IDs.
 
-### 3.2 Tabela de ativos
+### 3.1 Metodologia (resumo)
+- Processo da ISO/IEC 27005 e art.º 10.º do DL 65/2021. Os critérios foram definidos pelo grupo: a ISO não fixa valores.
+- C, I e D numa escala **1–4** (1 Marginal · 2 Moderado · 3 Crítico · 4 Catastrófico), **a mesma escala de impacto da matriz do professor (TP02)**.
+- Critérios por nível: impacto legal/regulamentar, nos clientes, económico e reputacional (TP08, fase 3).
+- Disponibilidade pelo tempo máximo tolerável (MTD, TP01): 4 = poucas horas · 3 = até 1 dia · 2 = alguns dias · 1 = semanas.
+- Regras:
+  - um ativo herda a C da informação que **armazena** (se só processa ou transporta, avalia-se o próprio ativo e o acesso através dele é risco);
+  - rede, instalações, serviços externos e software base herdam a D (e o software base também a I) de quem depende deles;
+  - a C das credenciais avalia-se só no A-D4;
+  - criticidade = máximo de C, I e D (*high-water mark*, FIPS 199);
+  - as pessoas não levam C/I/D.
 
-| ID | Ativo | Tipo | Localização | Dono | C | I | D | Criticidade |
-|---|---|---|---|---|---|---|---|---|
-| A-S1 | Server1 — frontend web | Hardware/serviço | Sede | > TODO | | | | |
-| A-S2 | Server2 — BD e-commerce + contabilidade | Hardware/serviço | Sede | | | | | |
-| A-S3 | Server3 — contabilidade | Hardware/serviço | Sede | | | | | |
-| A-N1 | Switch1 | Rede | Sede | | | | | |
-| A-N2 | Router1 | Rede | Sede | | | | | |
-| A-N3 | Switch2 | Rede | Edifício separado | | | | | |
-| A-N4 | Ligação à Internet (ISP) | Serviço externo | — | | | | | |
-| A-C | Client1…N | Postos de trabalho | Edifício separado | | | | | |
-| A-D1 | Dados de clientes (pessoais) | Informação | Server2 | | | | | |
-| A-D2 | Dados contabilísticos/financeiros | Informação | Server2/Server3 | | | | | |
-| A-D3 | Cópias de segurança | Informação | > TODO | | | | | |
-| A-P1 | Colaboradores | Pessoas | — | | | | | |
-| A-F1 | Edifícios (sede e separado) | Instalações | — | | | | | |
+### 3.2 Pressupostos
+1. A BD do Server2 contém os dados pessoais dos clientes e os dados contabilísticos, na mesma instância.
+2. O Server3 guarda documentos contabilísticos (faturas, relatórios, SAF-T, recibos de vencimento).
+3. **Existem backups, mas locais, na sede**, acessíveis pela rede, sem cópia fora do local nem imutável.
+4. Os logs ficam guardados localmente em cada sistema, sem centralização.
+5. O email é um serviço externo (cloud).
+6. A aplicação de e-commerce foi desenvolvida para a empresa; a de contabilidade é software comercial.
+7. Não há UPS nem gerador.
 
-> TODO: acrescentar software (SO, SGBD, aplicação web), credenciais/contas privilegiadas e dependências (energia, ISP).
+### 3.3 Inventário
+
+| Categoria | ID | Ativo | Localização | C | I | D | Crit. |
+|---|---|---|---|---|---|---|---|
+| Hardware: servidores | A-S1 | Server1 – frontend web | Sede | 2 | 4 | 4 | **4** |
+| | A-S2 | Server2 – BD e-commerce + contabilidade | Sede | 4 | 4 | 4 | **4** |
+| | A-S3 | Server3 – contabilidade | Sede | 3 | 4 | 2 | **4** |
+| Hardware: postos | A-C | Client1…N | Edifício separado | 2 | 2 | 3 | 3 |
+| Hardware: rede | A-N1 | Switch1 | Sede | 1 | 2 | 4 | **4** |
+| | A-N2 | Router1 | Sede | 1 | 3 | 4 | **4** |
+| | A-N3 | Switch2 | Edifício separado | 1 | 1 | 3 | 3 |
+| Serviços de comunicações | A-N4 | Ligação à Internet (ISP) | Externo | 1 | 1 | 4 | **4** |
+| | A-N5 | Ligação entre edifícios (Router1 – Switch2) | Entre edifícios | 1 | 1 | 3 | 3 |
+| Software | A-SW1 | Aplicação de e-commerce | Server1 | 2 | 4 | 4 | **4** |
+| | A-SW2 | SGBD | Server2 | 4 | 4 | 4 | **4** |
+| | A-SW3 | Aplicação de contabilidade | Server3 | 1 | 4 | 2 | **4** |
+| | A-SW4 | SO e software base dos servidores | Servidores | 1 | 4 | 4 | **4** |
+| | A-SW5 | SO e aplicações dos postos (email, browser, office) | Postos | 1 | 2 | 3 | 3 |
+| Informação | A-D1 | Dados de clientes | Server2 | 4 | 3 | 4 | **4** |
+| | A-D2 | Dados contabilísticos e financeiros | Server2, Server3 | 3 | 4 | 2 | **4** |
+| | A-D3 | Cópias de segurança | Sede | 4 | 4 | 2 | **4** |
+| | A-D4 | Credenciais e contas privilegiadas | Todos | 4 | 4 | 2 | **4** |
+| | A-D5 | Logs | Todos | 2 | 3 | 2 | 3 |
+| Instalações e serviços externos | A-F1 | Sede (com a sala de servidores) | Sede | 1 | 1 | 4 | **4** |
+| | A-F2 | Edifício separado | Edifício separado | 1 | 1 | 3 | 3 |
+| | A-E1 | Fornecimento de energia | Externo | 1 | 1 | 4 | **4** |
+
+**Pessoas (sem C/I/D):** A-P1 Colaboradores (alvo de phishing, erro humano) · A-P2 Equipa de TI (detém as credenciais; conhecimento concentrado).
+
+**Responsáveis:** o Responsável de TI pelos ativos tecnológicos. A-D1 e A-SW1 pertencem à Direção Comercial (com o DPO); A-D2 e A-SW3 à Direção Financeira; A-F1, A-F2 e A-E1 à Administração.
 
 ---
 
 ## 4. Gestão de risco
 
 ### 4.1 Metodologia
-> TODO: baseada na ISO/IEC 27005. Risco = Probabilidade × Impacto, escala 1–5; definir os níveis de aceitação (ex.: ≥15 inaceitável, 8–14 tratar, ≤7 aceitar).
+> TODO: baseada na ISO/IEC 27005. Risco = Probabilidade (1–5) × Impacto (1–4), como na matriz do TP02. Níveis da matriz: 1–3 Baixo · 4–6 Médio · 8–9 Sério · 10–20 Alto.
 
 ### 4.2 Identificação de ameaças e vulnerabilidades
 ### 4.3 Análise e avaliação dos riscos

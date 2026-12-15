@@ -29,6 +29,17 @@ As partes têm de ser **coerentes entre si**: cada risco tem de reaparecer nos i
 
 Cenário fixo: na **sede** estão o Server1 (frontend web), o Server2 (BD do e-commerce e da contabilidade), o Server3 (contabilidade), o Switch1 e o Router1, com ligação à Internet. No **edifício separado** estão o Switch2 e os clientes internos (Client1…N).
 
+## ⚠️ Decisões já tomadas (ler antes de escrever)
+
+O inventário (secção 3) está feito: ver o [esqueleto, secção 3](relatorio-m3-esqueleto.md#3-inventário-de-ativos) e o Word em [`Bruno/`](Bruno/). O que muda para todos:
+
+- **Escala 1–4 para o impacto** (Marginal, Moderado, Crítico, Catastrófico) e **1–5 para a probabilidade**, igual à matriz do professor no TP02. Risco = P × I (1–20): 1–3 Baixo · 4–6 Médio · 8–9 Sério · 10–20 Alto. **Não usar 1–5 × 1–5.**
+- **IDs dos ativos (usar exatamente estes):** A-S1–S3, A-C, A-N1–N5, A-SW1–SW5, A-D1–D5, A-P1–P2, A-F1, A-F2, A-E1.
+  - **A-F1 é só a sede**; o edifício separado é agora o **A-F2**.
+  - Novos: A-N5 (ligação entre edifícios), A-SW1–SW5 (software), A-D4 (credenciais), A-D5 (logs), A-P2 (equipa de TI), A-E1 (energia).
+- **Backups:** assume-se que **existem, mas na sede** e acessíveis pela rede, sem cópia fora do local nem imutável. O C4 (Liane) é **melhorar** os backups, não criá-los.
+- **Outros pressupostos:** logs locais em cada sistema; email externo (cloud); sem UPS nem gerador. Lista completa no esqueleto, 3.2.
+
 ## Divisão de tarefas
 
 A divisão é **em cadeia**: quem escreve uma secção fica também com a secção que depende dela, para as partes baterem certo.
