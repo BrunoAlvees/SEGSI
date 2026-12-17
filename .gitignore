@@ -80,3 +80,6 @@ CIS_*.pdf
 
 # Capturas com passwords ou secrets visiveis (tapar antes de usar)
 *TAPAR*
+
+# Documentos Word de trabalho do M3 (só locais)
+M3/Bruno/

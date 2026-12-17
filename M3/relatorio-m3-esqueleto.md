@@ -83,7 +83,7 @@ O enunciado avalia a **coerência entre partes**. Cada risco tem de ter pelo men
 
 ## 3. Inventário de ativos
 
-> **Rascunho feito (Bruno).** Versão Word: [`Bruno/seccao3-inventario-ativos.docx`](Bruno/seccao3-inventario-ativos.docx). Abaixo, o resumo para todos usarem os mesmos IDs.
+> **Rascunho feito (Bruno).** Abaixo, o resumo para todos usarem os mesmos IDs.
 
 ### 3.1 Metodologia (resumo)
 - Processo da ISO/IEC 27005 e art.º 10.º do DL 65/2021. Os critérios foram definidos pelo grupo: a ISO não fixa valores.

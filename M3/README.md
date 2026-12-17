@@ -31,7 +31,7 @@ Cenário fixo: na **sede** estão o Server1 (frontend web), o Server2 (BD do e-c
 
 ## ⚠️ Decisões já tomadas (ler antes de escrever)
 
-O inventário (secção 3) está feito: ver o [esqueleto, secção 3](relatorio-m3-esqueleto.md#3-inventário-de-ativos) e o Word em [`Bruno/`](Bruno/). O que muda para todos:
+O inventário (secção 3) está feito: ver o [esqueleto, secção 3](relatorio-m3-esqueleto.md#3-inventário-de-ativos). O que muda para todos:
 
 - **Escala 1–4 para o impacto** (Marginal, Moderado, Crítico, Catastrófico) e **1–5 para a probabilidade**, igual à matriz do professor no TP02. Risco = P × I (1–20): 1–3 Baixo · 4–6 Médio · 8–9 Sério · 10–20 Alto. **Não usar 1–5 × 1–5.**
 - **IDs dos ativos (usar exatamente estes):** A-S1–S3, A-C, A-N1–N5, A-SW1–SW5, A-D1–D5, A-P1–P2, A-F1, A-F2, A-E1.
