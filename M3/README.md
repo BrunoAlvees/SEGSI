@@ -67,9 +67,11 @@ Grupo 4.
 
 | Elemento | Nº | Guião | Exercício | Tema |
 |---|---|---|---|---|
-| Bruno | 1260517 | | | |
-| Leonor | 1230977 | | | |
-| Liane | 1260539 | | | |
+| Bruno | 1260517 | PL11 | 1 | Firewalls (iptables, Windows Firewall, IPSec) |
+| Leonor | 1230977 | PL09 | 1 | Security Monitoring |
+| Liane | 1260539 | PL11 | 2 | Proxies (Squid) |
+
+Fonte: email do professor Dílio Ribeiro, "RE: Apresentação M2", de 4/12/2026 (distribuição em imagem). Guias em [`docs/exercicios/`](../docs/exercicios/).
 
 ## Entrega
 
